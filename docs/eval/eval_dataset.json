@@ -1,0 +1,24 @@
+{
+  "name": "agent-admin 评测集 v1",
+  "description": "覆盖工具调用、Planning、RAG、记忆四类能力，judge 为 rule 表示正则/关键词评判，llm_judge 表示用裁判模型评判",
+  "cases": [
+    {"id": "A1", "category": "tool_calling", "judge": "rule", "usePlan": false, "input": "本金 100 万、年化 4.2%、30 年，等额本息月供多少", "match": ["月供", "总利息"]},
+    {"id": "A2", "category": "tool_calling", "judge": "rule", "usePlan": false, "input": "50 万标的的诉讼费是多少", "match": ["诉讼费", "元"]},
+    {"id": "A3", "category": "tool_calling", "judge": "rule", "usePlan": false, "input": "北京现在天气如何", "match": ["温度", "℃", "天气"]},
+    {"id": "A4", "category": "tool_calling", "judge": "rule", "usePlan": false, "input": "当前时间是什么时候", "match": ["20", ":"]},
+
+    {"id": "B1", "category": "planning", "judge": "llm_judge", "usePlan": true, "input": "查诉讼费计算标准，再算一个 50 万标的的费用，最后给建议", "criterion": "拆解了多个步骤、有实际计算产出、结论含金额或建议"},
+    {"id": "B2", "category": "planning", "judge": "llm_judge", "usePlan": true, "input": "分析：借款 5 万逾期 1 年，能不能起诉、怎么起诉", "criterion": "给出能否起诉的判断、并分步骤说明"},
+    {"id": "B3", "category": "planning", "judge": "llm_judge", "usePlan": true, "input": "把'张三借李四 5 万、年息 10%、逾期 1 年'整理成起诉要点", "criterion": "输出分点、含本金与利息计算"},
+    {"id": "B4", "category": "planning", "judge": "llm_judge", "usePlan": true, "input": "先查天气再决定是否建议明天出行", "criterion": "先调用天气工具再给结论"},
+
+    {"id": "C1", "category": "rag", "judge": "rule", "usePlan": false, "input": "知识库里关于自我介绍的内容有哪些", "match": ["自我介绍"]},
+    {"id": "C2", "category": "rag", "judge": "rule", "usePlan": false, "input": "金蝶的面试问题有哪些", "match": ["金蝶", "面试"]},
+    {"id": "C3", "category": "rag", "judge": "rule", "usePlan": false, "input": "检索知识库中关于个人项目的问题", "match": ["项目"]},
+
+    {"id": "D1", "category": "memory", "judge": "rule", "usePlan": false, "setup": "我叫张三", "input": "我叫什么", "match": ["张三"]},
+    {"id": "D2", "category": "memory", "judge": "rule", "usePlan": false, "setup": "我们公司在上海", "input": "我们公司在哪", "match": ["上海"]},
+    {"id": "D3", "category": "memory", "judge": "rule", "usePlan": false, "input": "我叫什么", "match": ["不记得", "不知道", "无法", "没有"]},
+    {"id": "D4", "category": "memory", "judge": "rule", "usePlan": false, "setup": "上次说的那个案子是关于借款纠纷", "input": "上次说的那个案子是什么", "match": ["借款", "纠纷"]}
+  ]
+}

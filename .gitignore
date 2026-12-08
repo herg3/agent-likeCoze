@@ -1,0 +1,24 @@
+# Build
+target/
+*.class
+*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs（运行日志可能含真实对话/密钥）
+logs/
+*.log
+*.log.gz
+
+# 本地敏感配置（含数据库/Redis/MinIO/Qdrant/搜索 API 密钥，绝不提交）
+src/main/resources/application-dev.yaml
+src/main/resources/application-prod.yaml
+src/main/resources/application.properties
+.env
+
+# OS
+.DS_Store
+Thumbs.db
