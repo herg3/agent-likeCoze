@@ -4,6 +4,16 @@
 
 通过配置把「模型 + 角色 + 工具 + 知识 + 技能 + 工作流 + 外部 MCP」装配成可执行智能体，提供 **普通对话 / 自主规划（Planning）/ 确定性工作流（AI Graph）** 三种执行模式。
 
+## 界面预览
+
+| 模型配置（多供应商统一管理） | 智能体工作台（对话 + 自主规划 + 工作流） |
+|---|---|
+| ![模型配置](docs/images/preview-model-config.png) | ![智能体工作台](docs/images/preview-workbench.png) |
+
+| 自主规划（实时展示执行进度） | 工作流编排（可视化节点画布） |
+|---|---|
+| ![自主规划](docs/images/preview-planning.png) | ![工作流编排](docs/images/preview-workflow.png) |
+
 ## 核心特性
 
 | 模块 | 说明 |
